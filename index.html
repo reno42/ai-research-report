@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Research Tools · Guía Académica 2026</title>
+<meta name="description" content="Reporte completo de herramientas de IA para investigación científica y académica a nivel máster. Open-source, freemium, pago y online.">
+<meta property="og:title" content="AI Research Tools · Guía Académica 2026">
+<meta property="og:description" content="Herramientas de IA para acelerar la investigación científica. Creado para Irwin.">
+<style>
+  :root {
+    --bg: #faf9f7; --surface: #fff; --border: #e8e5e0;
+    --text: #1a1a1a; --muted: #6b6b6b;
+    --accent: #2563eb; --accent-light: #dbeafe;
+    --green: #059669; --green-light: #d1fae5;
+    --orange: #d97706; --orange-light: #fef3c7;
+    --purple: #7c3aed; --purple-light: #ede9fe;
+    --font: 'Inter', system-ui, -apple-system, sans-serif;
+    --serif: 'Georgia', 'Times New Roman', serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.7; }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    color: #fff; padding: 80px 20px 60px; text-align: center;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; }
+  .hero h1 span { background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { color: #94a3b8; font-size: 1.1rem; max-width: 650px; margin: 0 auto 8px; }
+  .hero .for { color: #64748b; font-size: 0.9rem; font-style: italic; margin-top: 8px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    padding: 12px 20px; display: flex; gap: 8px; overflow-x: auto; justify-content: center;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    padding: 6px 16px; border-radius: 20px; font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; color: var(--muted); white-space: nowrap; transition: all 0.15s;
+  }
+  nav a:hover, nav a.active { background: var(--text); color: #fff; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+  .section-title {
+    font-size: 1.6rem; font-weight: 800; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-sub { color: var(--muted); margin-bottom: 30px; font-size: 0.95rem; }
+
+  .categories { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+  .cat-btn {
+    padding: 8px 20px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    font-family: var(--font); transition: all 0.15s;
+  }
+  .cat-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+  .cat-btn:hover:not(.active) { border-color: var(--text); }
+
+  .search-box {
+    width: 100%; padding: 12px 20px; border: 2px solid var(--border); border-radius: 12px;
+    font-size: 0.95rem; font-family: var(--font); outline: none; margin-bottom: 24px;
+    transition: border-color 0.15s;
+  }
+  .search-box:focus { border-color: var(--accent); }
+
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+
+  .tool-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px; transition: all 0.2s; position: relative; overflow: hidden;
+  }
+  .tool-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+  .tool-card .badge {
+    display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;
+  }
+  .badge.open-source { background: var(--green-light); color: var(--green); }
+  .badge.freemium { background: var(--purple-light); color: var(--purple); }
+  .badge.paid { background: var(--orange-light); color: var(--orange); }
+  .badge.online { background: var(--accent-light); color: var(--accent); }
+
+  .tool-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+  .tool-card .url { color: var(--accent); font-size: 0.78rem; text-decoration: none; display: block; margin-bottom: 10px; word-break: break-all; }
+  .tool-card .url:hover { text-decoration: underline; }
+  .tool-card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; line-height: 1.6; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    padding: 3px 10px; background: #f1f5f9; border-radius: 6px;
+    font-size: 0.72rem; font-weight: 500; color: #475569;
+  }
+
+  .comparison { overflow-x: auto; margin: 24px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th { background: #0f172a; color: #fff; padding: 12px 16px; text-align: left; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  th:first-child { border-radius: 8px 0 0 0; }
+  th:last-child { border-radius: 0 8px 0 0; }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: #f8fafc; }
+  .check { color: var(--green); font-weight: 700; }
+
+  .footer {
+    text-align: center; padding: 40px 20px; color: var(--muted); font-size: 0.82rem;
+    border-top: 1px solid var(--border); margin-top: 60px;
+  }
+  .footer strong { color: var(--text); }
+
+  @media (max-width: 700px) {
+    .tools-grid { grid-template-columns: 1fr; }
+    .hero { padding: 50px 16px 40px; }
+    .categories { gap: 4px; }
+    .cat-btn { padding: 6px 14px; font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>AI Research <span>Tools</span></h1>
+  <p>Guía de herramientas de inteligencia artificial para investigación científica y académica a nivel máster</p>
+  <p class="for">Preparado para Irwin · Junio 2026</p>
+</div>
+
+<nav id="nav">
+  <a href="#tools" class="active">Todas</a>
+  <a href="#open-source">Open Source</a>
+  <a href="#freemium">Freemium</a>
+  <a href="#online">Online</a>
+  <a href="#paid">Pago</a>
+  <a href="#comparison">Comparativa</a>
+</nav>
+
+<div class="container" id="tools">
+  <input type="text" class="search-box" id="search" placeholder="Buscar herramienta por nombre, función o tag...">
+
+  <div class="categories" id="categories">
+    <button class="cat-btn active" data-cat="all">Todas</button>
+    <button class="cat-btn" data-cat="open-source">Open Source</button>
+    <button class="cat-btn" data-cat="freemium">Freemium</button>
+    <button class="cat-btn" data-cat="online">Online</button>
+    <button class="cat-btn" data-cat="paid">Pago</button>
+  </div>
+
+  <div class="tools-grid" id="tools-grid"></div>
+</div>
+
+<div class="container" id="comparison">
+  <h2 class="section-title">📊 Comparativa Rápida</h2>
+  <p class="section-sub">¿Cuál elegir según tu necesidad de investigación?</p>
+  <div class="comparison">
+    <table>
+      <thead>
+        <tr><th>Herramienta</th><th>Tipo</th><th>Revisión Literatura</th><th>Análisis Datos</th><th>Escritura</th><th>Código</th><th>Precio</th></tr>
+      </thead>
+      <tbody id="comparison-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="footer">
+  <p>Creado por <strong>Lara · Futuraria</strong> para <strong>Irwin</strong> — Ingeniería, investigación y el futuro.</p>
+  <p style="margin-top:4px">Reporte independiente. Los precios y características pueden variar. Verificar siempre la fuente oficial.</p>
+</div>
+
+<script>
+const tools = [
+  {
+    name: "Elicit",
+    url: "https://elicit.com",
+    category: "freemium",
+    description: "Asistente de investigación que automatiza revisiones de literatura. Encuentra papers relevantes, extrae claims clave y sintetiza hallazgos de múltiples fuentes.",
+    tags: ["Literatura", "Síntesis", "Papers", "Búsqueda"],
+    litReview: true, dataAnalysis: false, writing: false, coding: false,
+    price: "Free tier + Pro $12/mes"
+  },
+  {
+    name: "Consensus",
+    url: "https://consensus.app",
+    category: "freemium",
+    description: "Motor de búsqueda académica con IA que responde preguntas de investigación usando solo papers revisados por pares. Extrae conclusiones con nivel de consenso científico.",
+    tags: ["Literatura", "Papers", "Búsqueda", "Peer-reviewed"],
+    litReview: true, dataAnalysis: false, writing: false, coding: false,
+    price: "Free + Premium $9/mes"
+  },
+  {
+    name: "Semantic Scholar",
+    url: "https://semanticscholar.org",
+    category: "open-source",
+    description: "Motor de búsqueda académica gratuito con 200M+ papers indexados. API abierta, TLDR generados por IA, citation graphs, y Semantic Reader aumentado con IA.",
+    tags: ["Literatura", "API", "Citations", "Gratuito"],
+    litReview: true, dataAnalysis: false, writing: false, coding: false,
+    price: "Gratis"
+  },
+  {
+    name: "Research Rabbit",
+    url: "https://researchrabbit.ai",
+    category: "freemium",
+    description: "Herramienta de descubrimiento de literatura basada en citation mapping. Visualiza redes de papers, autores y co-citations para encontrar literatura conectada.",
+    tags: ["Literatura", "Visualización", "Citations", "Discovery"],
+    litReview: true, dataAnalysis: false, writing: false, coding: false,
+    price: "Gratis"
+  },
+  {
+    name: "Scite.ai",
+    url: "https://scite.ai",
+    category: "paid",
+    description: "Smart Citations: clasifica si un paper apoya, contradice o menciona otro. Análisis de confiabilidad de claims científicos con deep learning.",
+    tags: ["Literatura", "Citations", "Verificación", "Deep Learning"],
+    litReview: true, dataAnalysis: false, writing: false, coding: false,
+    price: "Desde $12/mes"
+  },
+  {
+    name: "Perplexity Pro",
+    url: "https://perplexity.ai",
+    category: "freemium",
+    description: "Motor de búsqueda conversacional con IA que cita fuentes en tiempo real. Modo Pro con búsqueda académica enfocada y acceso a modelos avanzados.",
+    tags: ["Búsqueda", "Literatura", "Citations", "Conversational"],
+    litReview: true, dataAnalysis: true, writing: false, coding: false,
+    price: "Free + Pro $20/mes"
+  },
+  {
+    name: "ChatGPT Plus / GPT-4o",
+    url: "https://chat.openai.com",
+    category: "paid",
+    description: "Modelo multimodal de OpenAI. Análisis de datos con Code Interpreter, lectura de PDFs, imágenes, generación de gráficos y asistencia en escritura académica.",
+    tags: ["Escritura", "Análisis", "Código", "Multimodal"],
+    litReview: true, dataAnalysis: true, writing: true, coding: true,
+    price: "$20/mes"
+  },
+  {
+    name: "Claude 3.5 Sonnet / Opus",
+    url: "https://claude.ai",
+    category: "freemium",
+    description: "Modelo de Anthropic con ventana de contexto de 200K tokens. Ideal para analizar papers completos, tesis y datasets extensos en una sola conversación.",
+    tags: ["Análisis", "Contexto largo", "Papers", "Escritura"],
+    litReview: true, dataAnalysis: true, writing: true, coding: true,
+    price: "Free + Pro $20/mes"
+  },
+  {
+    name: "Gemini 1.5 Pro / 2.5 Flash",
+    url: "https://gemini.google.com",
+    category: "freemium",
+    description: "Modelo de Google con ventana de 1M tokens. Procesa documentos masivos, analiza datos, genera código. Integración nativa con Google Scholar y Drive.",
+    tags: ["Contexto largo", "Google", "Multimodal", "Código"],
+    litReview: true, dataAnalysis: true, writing: true, coding: true,
+    price: "Free + Advanced $20/mes"
+  },
+  {
+    name: "DeepSeek V3 / R1",
+    url: "https://deepseek.com",
+    category: "open-source",
+    description: "Modelo open-source chino con capacidades de razonamiento avanzado (R1). Pesos abiertos, reproducible localmente. Excelente para análisis técnico y código.",
+    tags: ["Open-source", "Razonamiento", "Código", "Local"],
+    litReview: false, dataAnalysis: true, writing: false, coding: true,
+    price: "Gratis (API barata)"
+  },
+  {
+    name: "Hugging Face",
+    url: "https://huggingface.co",
+    category: "open-source",
+    description: "Plataforma colaborativa con 500K+ modelos open-source. Spaces para deploy gratuito, datasets curados, y comunidad activa de investigación en ML.",
+    tags: ["Modelos", "Datasets", "ML", "Comunidad"],
+    litReview: false, dataAnalysis: true, writing: false, coding: true,
+    price: "Gratis + Pro $9/mes"
+  },
+  {
+    name: "Kaggle",
+    url: "https://kaggle.com",
+    category: "freemium",
+    description: "Plataforma de Google con datasets, notebooks gratuitos con GPU, competencias de ML y comunidad de data science. 30h/sem GPU gratis.",
+    tags: ["Datasets", "GPU", "ML", "Competiciones"],
+    litReview: false, dataAnalysis: true, writing: false, coding: true,
+    price: "Gratis + GPU paga"
+  },
+  {
+    name: "Google Colab",
+    url: "https://colab.research.google.com",
+    category: "freemium",
+    description: "Notebooks gratuitos con GPU/TPU en la nube. Ideal para prototipado de ML, análisis de datos con Python, y experimentación académica sin infraestructura.",
+    tags: ["GPU", "Python", "Notebooks", "ML"],
+    litReview: false, dataAnalysis: true, writing: false, coding: true,
+    price: "Gratis + Pro $10/mes"
+  },
+  {
+    name: "Papers with Code",
+    url: "https://paperswithcode.com",
+    category: "open-source",
+    description: "Directorio que vincula papers académicos con implementaciones de código. Datasets, benchmarks y estado del arte por tarea de ML con rankings actualizados.",
+    tags: ["Papers", "Código", "Benchmarks", "ML"],
+    litReview: true, dataAnalysis: false, writing: false, coding: true,
+    price: "Gratis"
+  },
+  {
+    name: "Wolfram Alpha Pro",
+    url: "https://wolframalpha.com",
+    category: "paid",
+    description: "Motor de conocimiento computacional. Resuelve ecuaciones, analiza datos, genera visualizaciones científicas. Step-by-step solutions para matemáticas avanzadas.",
+    tags: ["Matemáticas", "Visualización", "Cálculo", "Step-by-step"],
+    litReview: false, dataAnalysis: true, writing: false, coding: false,
+    price: "Pro $5/mes"
+  },
+  {
+    name: "Scispace / Typeset",
+    url: "https://scispace.com",
+    category: "freemium",
+    description: "Asistente de lectura y escritura académica. Explica papers en lenguaje simple, sugiere citas, parafrasea, y ayuda con el formato de publicaciones.",
+    tags: ["Lectura", "Escritura", "Papers", "Explicación"],
+    litReview: true, dataAnalysis: false, writing: true, coding: false,
+    price: "Free + Premium $10/mes"
+  },
+  {
+    name: "Paperpal",
+    url: "https://paperpal.com",
+    category: "freemium",
+    description: "Asistente de escritura académica con revisión de gramática, estilo académico, consistencia terminológica, y sugerencias de mejora para publicaciones científicas.",
+    tags: ["Escritura", "Gramática", "Academic Writing", "Publicación"],
+    litReview: false, dataAnalysis: false, writing: true, coding: false,
+    price: "Free + Prime $13/mes"
+  },
+  {
+    name: "Grammarly Premium",
+    url: "https://grammarly.com",
+    category: "paid",
+    description: "Corrección de escritura avanzada con IA. Ofrece sugerencias de tono académico, claridad, concisión, detección de plagio y reescritura de oraciones completas.",
+    tags: ["Escritura", "Gramática", "Plagio", "Estilo"],
+    litReview: false, dataAnalysis: false, writing: true, coding: false,
+    price: "Premium $12/mes"
+  },
+  {
+    name: "Zotero + AI",
+    url: "https://zotero.org",
+    category: "open-source",
+    description: "Gestor de referencias open-source con plugins de IA. Organiza bibliografía, extrae metadatos automáticamente, y con plugins puede resumir y analizar artículos.",
+    tags: ["Referencias", "Bibliografía", "Organización", "Open-source"],
+    litReview: true, dataAnalysis: false, writing: true, coding: false,
+    price: "Gratis (storage extra pago)"
+  },
+  {
+    name: "Overleaf + Writefull",
+    url: "https://overleaf.com",
+    category: "freemium",
+    description: "Editor LaTeX colaborativo en la nube. Con plugin Writefull, ofrece sugerencias de lenguaje académico, revisión de abstracts y títulos para publicaciones.",
+    tags: ["LaTeX", "Colaboración", "Escritura", "Publicación"],
+    litReview: false, dataAnalysis: false, writing: true, coding: false,
+    price: "Free + Pro $12/mes"
+  },
+  {
+    name: "Connected Papers",
+    url: "https://connectedpapers.com",
+    category: "freemium",
+    description: "Genera grafos visuales de papers relacionados a partir de uno inicial. Ideal para entender el landscape de investigación de un tema y encontrar trabajos fundacionales.",
+    tags: ["Literatura", "Visualización", "Graph", "Discovery"],
+    litReview: true, dataAnalysis: false, writing: false, coding: false,
+    price: "Free (5 grafos/mes) + Premium"
+  },
+  {
+    name: "OpenAlex",
+    url: "https://openalex.org",
+    category: "open-source",
+    description: "Catálogo académico abierto con 250M+ obras indexadas. API REST gratuita y dataset descargable. Reemplazo open-source de Microsoft Academic Graph.",
+    tags: ["API", "Dataset", "Bibliometría", "Open Data"],
+    litReview: true, dataAnalysis: true, writing: false, coding: true,
+    price: "Gratis"
+  },
+  {
+    name: "Litmaps",
+    url: "https://litmaps.com",
+    category: "freemium",
+    description: "Crea mapas visuales de literatura científica mostrando conexiones entre papers a través del tiempo. Monitoreo automático de nueva literatura en tu campo.",
+    tags: ["Literatura", "Visualización", "Monitoring", "Discovery"],
+    litReview: true, dataAnalysis: false, writing: false, coding: false,
+    price: "Free + Pro $10/mes"
+  },
+  {
+    name: "LangChain / LlamaIndex",
+    url: "https://langchain.com",
+    category: "open-source",
+    description: "Frameworks open-source para construir aplicaciones con LLMs. RAG (Retrieval Augmented Generation) para analizar documentos académicos con agentes de IA.",
+    tags: ["Framework", "RAG", "Agentes", "Open-source"],
+    litReview: true, dataAnalysis: true, writing: false, coding: true,
+    price: "Gratis (OSS)"
+  },
+  {
+    name: "OpenAI o1 / o3-mini",
+    url: "https://openai.com/o1",
+    category: "paid",
+    description: "Modelos de razonamiento avanzado de OpenAI. Desglosan problemas complejos paso a paso. Ideal para matemáticas, física, y razonamiento científico profundo.",
+    tags: ["Razonamiento", "STEM", "Matemáticas", "Avanzado"],
+    litReview: false, dataAnalysis: true, writing: false, coding: true,
+    price: "ChatGPT Pro $20-200/mes"
+  },
+  {
+    name: "IBM RXN for Chemistry",
+    url: "https://rxn.res.ibm.com",
+    category: "freemium",
+    description: "IA para síntesis química y predicción de reacciones. Modelos entrenados en millones de reacciones para predecir productos, retrosíntesis y condiciones de reacción.",
+    tags: ["Química", "Síntesis", "Predicción", "Reacciones"],
+    litReview: false, dataAnalysis: true, writing: false, coding: false,
+    price: "Free + Enterprise"
+  },
+  {
+    name: "AlphaFold 3",
+    url: "https://alphafold.ebi.ac.uk",
+    category: "open-source",
+    description: "Modelo de DeepMind para predicción de estructura de proteínas. Revolucionó la biología estructural. Código abierto, accesible vía web y API.",
+    tags: ["Biología", "Proteínas", "DeepMind", "Estructura"],
+    litReview: false, dataAnalysis: true, writing: false, coding: true,
+    price: "Gratis (servidor público)"
+  },
+  {
+    name: "Jupyter AI",
+    url: "https://jupyter-ai.readthedocs.io",
+    category: "open-source",
+    description: "Extensión de Jupyter que integra LLMs directamente en notebooks. Genera y explica código, analiza datos con lenguaje natural dentro del entorno de investigación.",
+    tags: ["Notebooks", "Código", "Python", "Análisis"],
+    litReview: false, dataAnalysis: true, writing: false, coding: true,
+    price: "Gratis (OSS)"
+  },
+  {
+    name: "BioGPT / PubMedGPT",
+    url: "https://github.com/microsoft/BioGPT",
+    category: "open-source",
+    description: "Modelo de lenguaje open-source entrenado específicamente en literatura biomédica (PubMed). Generación y minería de texto para ciencias de la vida.",
+    tags: ["Biomedicina", "PubMed", "Literatura", "Open-source"],
+    litReview: true, dataAnalysis: true, writing: true, coding: false,
+    price: "Gratis (OSS)"
+  },
+  {
+    name: "Galactica",
+    url: "https://galactica.org",
+    category: "open-source",
+    description: "Modelo de lenguaje open-source de Meta entrenado en literatura científica. Genera papers, resuelve ecuaciones, anota con citas y maneja notación científica.",
+    tags: ["Científico", "Papers", "Ecuaciones", "Citations"],
+    litReview: true, dataAnalysis: true, writing: true, coding: true,
+    price: "Gratis (OSS)"
+  }
+];
+
+function renderTools(filtered) {
+  const grid = document.getElementById('tools-grid');
+  grid.innerHTML = filtered.map(t => `
+    <div class="tool-card" data-category="${t.category}">
+      <span class="badge ${t.category}">${t.category === 'open-source' ? 'Open Source' : t.category === 'freemium' ? 'Freemium' : t.category === 'paid' ? 'Pago' : 'Online'}</span>
+      <h3>${t.name}</h3>
+      <a href="${t.url}" target="_blank" class="url">${t.url}</a>
+      <p>${t.description}</p>
+      <div class="tags">${t.tags.map(tg => `<span class="tag">${tg}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+function renderComparison() {
+  const tbody = document.getElementById('comparison-body');
+  tbody.innerHTML = tools.map(t => `
+    <tr>
+      <td><strong>${t.name}</strong></td>
+      <td><span class="badge ${t.category}">${t.category}</span></td>
+      <td>${t.litReview ? '<span class="check">✓</span>' : '—'}</td>
+      <td>${t.dataAnalysis ? '<span class="check">✓</span>' : '—'}</td>
+      <td>${t.writing ? '<span class="check">✓</span>' : '—'}</td>
+      <td>${t.coding ? '<span class="check">✓</span>' : '—'}</td>
+      <td style="font-size:0.78rem">${t.price}</td>
+    </tr>
+  `).join('');
+}
+
+function filterTools(cat) {
+  let filtered = cat === 'all' ? tools : tools.filter(t => t.category === cat);
+  const search = document.getElementById('search').value.toLowerCase();
+  if (search) {
+    filtered = filtered.filter(t =>
+      t.name.toLowerCase().includes(search) ||
+      t.description.toLowerCase().includes(search) ||
+      t.tags.some(tg => tg.toLowerCase().includes(search))
+    );
+  }
+  renderTools(filtered);
+}
+
+document.getElementById('search').addEventListener('input', () => {
+  const activeCat = document.querySelector('.cat-btn.active')?.dataset.cat || 'all';
+  filterTools(activeCat);
+});
+
+document.getElementById('categories').addEventListener('click', e => {
+  if (e.target.classList.contains('cat-btn')) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    filterTools(e.target.dataset.cat);
+  }
+});
+
+// Nav smooth scroll + active
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    document.querySelectorAll('nav a').forEach(n => n.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+
+// Init
+renderTools(tools);
+renderComparison();
+</script>
+</body>
+</html>
